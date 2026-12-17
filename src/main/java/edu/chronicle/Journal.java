@@ -82,4 +82,17 @@ public final class Journal {
         }
         return Collections.unmodifiableList(matches);
     }
+
+    public List<String> list(int limit) throws IOException {
+        if (limit <= 0) {
+            throw new IllegalArgumentException("Limit must be positive.");
+        }
+        List<String> lines = list();
+        if (lines.size() <= limit) {
+            return lines;
+        }
+        return Collections.unmodifiableList(lines.subList(lines.size() - limit, lines.size()));
+    }
+
+
 }
